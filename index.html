@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#16352A" />
+  <title>Greenway Cannabis Boutique — Find it before you visit · Kelowna, BC</title>
+  <meta name="description" content="Browse and search the Greenway Cannabis Boutique menu from home, then come in to buy. A licensed recreational cannabis retailer in Kelowna, BC. 19+." />
+
+  <!-- Fonts: Bricolage Grotesque (display), Instrument Sans (body), Spline Sans Mono (data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#menu">Skip to the menu</a>
+
+  <!-- ============================================================= -->
+  <!-- AGE GATE — designed 19+ welcome. Session cookie only.          -->
+  <!-- Hidden by default; app.js reveals it on load if not verified.  -->
+  <!-- ============================================================= -->
+  <div id="age-gate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title" hidden>
+    <div class="age-gate__scene" aria-hidden="true">
+      <div class="age-gate__glow"></div>
+      <svg class="age-gate__hills" viewBox="0 0 1440 320" preserveAspectRatio="none" focusable="false">
+        <path d="M0,224 C240,160 480,272 720,224 C960,176 1200,256 1440,208 L1440,320 L0,320 Z" opacity="0.55"/>
+        <path d="M0,272 C280,224 520,304 780,272 C1040,240 1240,296 1440,264 L1440,320 L0,320 Z" opacity="0.85"/>
+      </svg>
+    </div>
+
+    <div class="age-gate__card">
+      <p class="eyebrow">Greenway · Kelowna, BC</p>
+      <h1 id="age-gate-title" class="age-gate__title">A quick hello<br />before you browse.</h1>
+      <p class="age-gate__lede">Our menu is for adults of legal age. Please confirm you are 19 or older to step inside.</p>
+
+      <div class="age-gate__actions">
+        <button type="button" class="btn btn--primary age-gate__yes" id="age-yes">I am 19 or older</button>
+        <button type="button" class="btn btn--ghost age-gate__no" id="age-no">I am under 19</button>
+      </div>
+      <p class="age-gate__fineprint mono">Licensed non-medical cannabis retailer · No purchase or ID stored on this site.</p>
+    </div>
+
+    <!-- Shown if the visitor selects "under 19" -->
+    <div class="age-gate__deny" id="age-deny" hidden>
+      <p class="eyebrow">Come back soon</p>
+      <h2 class="age-gate__title">You must be 19+<br />to view our menu.</h2>
+      <p class="age-gate__lede">Thanks for stopping by. We'll be here when the time is right.</p>
+    </div>
+  </div>
+
+  <!-- Everything below is hidden from AT/tab order until the gate is cleared -->
+  <div id="site" class="site" hidden>
+
+    <!-- New-location announcement bar (dismissible). Edit placeholders in HTML. -->
+    <div class="announce" id="announce">
+      <p class="announce__text mono">
+        <span class="announce__dot" aria-hidden="true"></span>
+        New Greenway location coming to <strong>[NEW LOCATION ADDRESS]</strong> · Opening <strong>[OPENING DATE]</strong>
+        <a href="#new-location" class="announce__link">Details</a>
+      </p>
+      <button type="button" class="announce__close" id="announce-close" aria-label="Dismiss announcement">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- ============================ NAV ============================ -->
+    <header class="nav" id="nav">
+      <div class="nav__inner">
+        <a href="#top" class="brand" aria-label="Greenway Cannabis Boutique home">
+          <svg class="brand__mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <path d="M16 3C10 9 8 15 16 29C24 15 22 9 16 3Z" fill="currentColor"/>
+            <path d="M16 12C16 12 12 15 12 21" stroke="#EFF3EB" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span class="brand__word">Greenway</span>
+        </a>
+
+        <nav class="nav__links" aria-label="Primary">
+          <a href="#menu">Menu</a>
+          <a href="#moods">Moods</a>
+          <a href="#picks">Budtender Picks</a>
+          <a href="#visit">Visit</a>
+        </nav>
+
+        <div class="nav__cta">
+          <a href="tel:+12364202210" class="nav__phone mono" aria-label="Call the store at 2 3 6, 4 2 0, 2 2 1 0">236-420-2210</a>
+          <a href="#visit" class="btn btn--sm btn--primary">Visit us</a>
+        </div>
+
+        <button type="button" class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <!-- Mobile drawer -->
+      <div class="nav__drawer" id="nav-drawer" hidden>
+        <a href="#menu">Menu</a>
+        <a href="#moods">Moods</a>
+        <a href="#picks">Budtender Picks</a>
+        <a href="#visit">Visit</a>
+        <a href="tel:+12364202210" class="mono">Call 236-420-2210</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ============================ HERO ============================ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__glow" aria-hidden="true"></div>
+
+        <div class="hero__content">
+          <p class="eyebrow reveal" data-reveal="1">Kelowna's boutique cannabis menu · 19+</p>
+          <h1 id="hero-title" class="hero__title">
+            <span class="reveal" data-reveal="2">Find it</span>
+            <span class="reveal" data-reveal="3">before you</span>
+            <span class="reveal hero__accent" data-reveal="4">visit.</span>
+          </h1>
+          <p class="hero__lede reveal" data-reveal="5">
+            Browse and search the full shelf from your couch — check what's in stock, note the THC, then come see us on Commerce Ave. No cart, no checkout. The menu informs; the counter serves.
+          </p>
+          <div class="hero__actions reveal" data-reveal="6">
+            <a href="#menu" class="btn btn--primary btn--lg">Browse the menu</a>
+            <a href="#visit" class="btn btn--outline btn--lg">Hours &amp; directions</a>
+          </div>
+
+          <dl class="hero__stats reveal" data-reveal="7">
+            <div><dt class="mono">Open daily</dt><dd class="mono">9 AM – 11 PM</dd></div>
+            <div><dt class="mono">On the shelf</dt><dd class="mono">20+ products</dd></div>
+            <div><dt class="mono">Data shown</dt><dd class="mono">THC · CBD · Type</dd></div>
+          </dl>
+        </div>
+
+        <!-- Signature element: layered Okanagan ridge lines with a dusk sun -->
+        <div class="hero__hills" aria-hidden="true">
+          <svg viewBox="0 0 1440 420" preserveAspectRatio="none" focusable="false">
+            <defs>
+              <radialGradient id="dusk" cx="72%" cy="86%" r="55%">
+                <stop offset="0%" stop-color="#F7C27C" stop-opacity="0.85"/>
+                <stop offset="45%" stop-color="#F49E4C" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#F49E4C" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="1440" height="420" fill="url(#dusk)"/>
+            <path class="ridge ridge--1" d="M0,250 C220,180 360,300 560,250 C760,200 900,120 1120,190 C1280,240 1380,210 1440,220 L1440,420 L0,420 Z"/>
+            <path class="ridge ridge--2" d="M0,300 C240,250 420,330 640,300 C860,270 1020,210 1220,270 C1330,300 1400,290 1440,285 L1440,420 L0,420 Z"/>
+            <path class="ridge ridge--3" d="M0,350 C260,315 460,375 700,350 C940,325 1120,290 1320,340 C1390,357 1420,352 1440,350 L1440,420 L0,420 Z"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ==================== NEW LOCATION SECTION ==================== -->
+      <section class="new-location" id="new-location" aria-labelledby="nl-title">
+        <div class="new-location__inner">
+          <div class="new-location__badge mono">Now growing</div>
+          <h2 id="nl-title" class="new-location__title">A second Greenway is on the way.</h2>
+          <p class="new-location__body">
+            We're opening a brand-new boutique to bring the same curated shelf and honest guidance to more of the Okanagan.
+            Same team energy, more room to browse.
+          </p>
+          <dl class="new-location__facts">
+            <div>
+              <dt class="mono">New address</dt>
+              <dd>[NEW LOCATION ADDRESS]</dd>
+            </div>
+            <div>
+              <dt class="mono">Opening</dt>
+              <dd>[OPENING DATE]</dd>
+            </div>
+            <div>
+              <dt class="mono">Meanwhile</dt>
+              <dd>Shop with us on Commerce Ave, open 9–11 daily.</dd>
+            </div>
+          </dl>
+          <p class="new-location__note mono">Staff: edit the placeholders above in <code>index.html</code>.</p>
+        </div>
+      </section>
+
+      <!-- ============================ MENU ============================ -->
+      <section class="menu" id="menu" aria-labelledby="menu-title">
+        <div class="menu__head">
+          <p class="eyebrow">The shelf, in full</p>
+          <h2 id="menu-title" class="menu__title">Looking for something specific?</h2>
+          <p class="menu__sub">Search a product, brand, or category. Everything marked <em>In store now</em> is on the shelf today — we hold nothing back for online orders because there are none.</p>
+        </div>
+
+        <!-- Search -->
+        <div class="search" role="search">
+          <label for="search-input" class="visually-hidden">Search products, brands, or categories</label>
+          <svg class="search__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search-input" type="search" class="search__input" placeholder="Try &ldquo;Broken Coast&rdquo;, &ldquo;sativa&rdquo;, or &ldquo;edibles&rdquo;&hellip;" autocomplete="off" spellcheck="false" />
+          <button type="button" class="search__clear" id="search-clear" aria-label="Clear search" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <!-- Mood / intention selector -->
+        <div class="moods" id="moods" aria-labelledby="moods-label">
+          <div class="moods__label">
+            <span id="moods-label" class="mono">Browse by mood</span>
+            <span class="moods__hint mono">navigational only — not advice</span>
+          </div>
+          <div class="moods__chips" role="group" aria-label="Filter by mood">
+            <button type="button" class="chip chip--mood is-active" data-mood="all" aria-pressed="true">All</button>
+            <button type="button" class="chip chip--mood" data-mood="Unwind" aria-pressed="false">Unwind</button>
+            <button type="button" class="chip chip--mood" data-mood="Uplift" aria-pressed="false">Uplift</button>
+            <button type="button" class="chip chip--mood" data-mood="Focus" aria-pressed="false">Focus</button>
+            <button type="button" class="chip chip--mood" data-mood="Social" aria-pressed="false">Social</button>
+            <button type="button" class="chip chip--mood" data-mood="Sleep" aria-pressed="false">Sleep</button>
+          </div>
+          <p class="moods__note mono" id="mood-note" hidden></p>
+        </div>
+
+        <!-- Category chips -->
+        <div class="cats" role="group" aria-label="Filter by category">
+          <button type="button" class="chip is-active" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-cat="Flower" aria-pressed="false">Flower</button>
+          <button type="button" class="chip" data-cat="Pre-Rolls" aria-pressed="false">Pre-Rolls</button>
+          <button type="button" class="chip" data-cat="Vapes" aria-pressed="false">Vapes</button>
+          <button type="button" class="chip" data-cat="Edibles" aria-pressed="false">Edibles</button>
+          <button type="button" class="chip" data-cat="Beverages" aria-pressed="false">Beverages</button>
+          <button type="button" class="chip" data-cat="Concentrates" aria-pressed="false">Concentrates</button>
+          <button type="button" class="chip" data-cat="Topicals &amp; CBD" aria-pressed="false">Topicals &amp; CBD</button>
+          <button type="button" class="chip" data-cat="Accessories" aria-pressed="false">Accessories</button>
+        </div>
+
+        <!-- Advanced filters -->
+        <div class="filters">
+          <div class="filters__group">
+            <label for="brand-select" class="filters__label mono">Brand</label>
+            <select id="brand-select" class="filters__select"><option value="all">All brands</option></select>
+          </div>
+
+          <div class="filters__group">
+            <label for="potency" class="filters__label mono">Min THC — <span id="potency-val">0%</span></label>
+            <input id="potency" class="filters__range" type="range" min="0" max="30" step="1" value="0" />
+            <span class="filters__hint mono">Applies to flower, vapes &amp; concentrates</span>
+          </div>
+
+          <div class="filters__group">
+            <label for="price" class="filters__label mono">Max price — <span id="price-val">$60+</span></label>
+            <input id="price" class="filters__range" type="range" min="5" max="60" step="1" value="60" />
+          </div>
+
+          <div class="filters__group">
+            <label for="sort-select" class="filters__label mono">Sort</label>
+            <select id="sort-select" class="filters__select">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="thc-desc">THC: high to low</option>
+              <option value="name">Name: A–Z</option>
+            </select>
+          </div>
+
+          <button type="button" class="filters__reset mono" id="filters-reset">Reset filters</button>
+        </div>
+
+        <!-- Result count -->
+        <div class="menu__meta">
+          <p class="menu__count mono" id="result-count" aria-live="polite">Showing all products</p>
+        </div>
+
+        <!-- Product grid -->
+        <ul class="grid" id="grid" aria-label="Product results"></ul>
+
+        <!-- Empty state -->
+        <div class="empty" id="empty" hidden>
+          <p class="empty__title">Nothing on the shelf matches that — yet.</p>
+          <p class="empty__body">Try a broader search, or reset the filters. Not seeing a favourite? Ask us in person — we rotate stock often.</p>
+          <button type="button" class="btn btn--outline" id="empty-reset">Reset everything</button>
+        </div>
+      </section>
+
+      <!-- ======================= BUDTENDER PICKS ======================= -->
+      <section class="picks" id="picks" aria-labelledby="picks-title">
+        <div class="picks__head">
+          <p class="eyebrow">From behind the counter</p>
+          <h2 id="picks-title" class="picks__title">Budtender picks</h2>
+          <p class="picks__sub">Real people, real favourites. Ask for any of these by name when you drop in.</p>
+        </div>
+
+        <ul class="picks__grid">
+          <li class="pick">
+            <div class="pick__avatar" aria-hidden="true">MA</div>
+            <p class="pick__quote">&ldquo;Broken Coast Quadra is my slow-Sunday pick — clean, classic, and it never disappoints regulars.&rdquo;</p>
+            <p class="pick__who"><span class="pick__name">Maya</span> <span class="pick__role mono">· Lead budtender</span></p>
+            <p class="pick__item mono">Broken Coast · Quadra</p>
+          </li>
+          <li class="pick">
+            <div class="pick__avatar" aria-hidden="true">DE</div>
+            <p class="pick__quote">&ldquo;New to vapes? The Solei Free balanced cart is the friendliest place to start. Easy and even.&rdquo;</p>
+            <p class="pick__who"><span class="pick__name">Devon</span> <span class="pick__role mono">· Budtender</span></p>
+            <p class="pick__item mono">Solei · Free 510</p>
+          </li>
+          <li class="pick">
+            <div class="pick__avatar" aria-hidden="true">RK</div>
+            <p class="pick__quote">&ldquo;For a patio afternoon with friends, I hand people a Deep Space Blackcherry every time.&rdquo;</p>
+            <p class="pick__who"><span class="pick__name">Riya</span> <span class="pick__role mono">· Budtender</span></p>
+            <p class="pick__item mono">Deep Space · Blackcherry</p>
+          </li>
+          <li class="pick">
+            <div class="pick__avatar" aria-hidden="true">TG</div>
+            <p class="pick__quote">&ldquo;Gardeners and early risers love Good Supply Jean Guy. Bright, citrusy, and great value.&rdquo;</p>
+            <p class="pick__who"><span class="pick__name">Theo</span> <span class="pick__role mono">· Budtender</span></p>
+            <p class="pick__item mono">Good Supply · Jean Guy</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ============================ VISIT ============================ -->
+      <section class="visit" id="visit" aria-labelledby="visit-title">
+        <div class="visit__inner">
+          <div class="visit__info">
+            <p class="eyebrow">Come see us</p>
+            <h2 id="visit-title" class="visit__title">Everything's better in person.</h2>
+
+            <dl class="visit__details">
+              <div class="visit__row">
+                <dt class="mono">Hours</dt>
+                <dd><span class="visit__big mono">9 AM – 11 PM</span><br />Open every day</dd>
+              </div>
+              <div class="visit__row">
+                <dt class="mono">Address</dt>
+                <dd>Unit 113 – 1677 Commerce Ave<br />Kelowna, BC</dd>
+              </div>
+              <div class="visit__row">
+                <dt class="mono">Phone</dt>
+                <dd><a href="tel:+12364202210" class="visit__link mono">236-420-2210</a></dd>
+              </div>
+            </dl>
+
+            <div class="visit__actions">
+              <a class="btn btn--primary btn--lg" target="_blank" rel="noopener"
+                 href="https://www.google.com/maps/dir/?api=1&destination=Unit+113+-+1677+Commerce+Ave+Kelowna+BC">
+                Get directions
+              </a>
+              <a class="btn btn--outline btn--lg" href="tel:+12364202210">Call the store</a>
+            </div>
+          </div>
+
+          <!-- Stylized map card (links out to Google Maps; no heavy embed) -->
+          <a class="visit__map" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=Unit+113+-+1677+Commerce+Ave+Kelowna+BC"
+             aria-label="Open Greenway Cannabis Boutique in Google Maps">
+            <svg class="visit__map-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="400" height="300" fill="#DDE6D6"/>
+              <path d="M-20,70 L420,120" stroke="#C6D3BC" stroke-width="14"/>
+              <path d="M-20,190 L420,150" stroke="#C6D3BC" stroke-width="20"/>
+              <path d="M120,-20 L150,320" stroke="#C6D3BC" stroke-width="12"/>
+              <path d="M280,-20 L250,320" stroke="#C6D3BC" stroke-width="16"/>
+              <path d="M60,-20 L80,320" stroke="#E7EEE1" stroke-width="8"/>
+              <rect x="30" y="30" width="60" height="46" rx="4" fill="#CDDAC3"/>
+              <rect x="300" y="40" width="70" height="60" rx="4" fill="#CDDAC3"/>
+              <rect x="180" y="200" width="80" height="60" rx="4" fill="#CDDAC3"/>
+              <g transform="translate(210 128)">
+                <path d="M0,0 C-18,-24 -18,-44 0,-52 C18,-44 18,-24 0,0 Z" fill="#16352A"/>
+                <circle cx="0" cy="-34" r="7" fill="#F49E4C"/>
+              </g>
+            </svg>
+            <span class="visit__map-tag mono">Unit 113 – 1677 Commerce Ave · Open in Maps</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================ FOOTER ============================ -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="brand__word">Greenway</span>
+          <p class="footer__tag mono">Cannabis Boutique · Kelowna, BC</p>
+        </div>
+
+        <div class="footer__cols">
+          <nav class="footer__col" aria-label="Footer">
+            <p class="footer__h mono">Explore</p>
+            <a href="#menu">Menu</a>
+            <a href="#moods">Moods</a>
+            <a href="#picks">Budtender Picks</a>
+            <a href="#visit">Visit</a>
+          </nav>
+          <div class="footer__col">
+            <p class="footer__h mono">Store</p>
+            <p>Unit 113 – 1677 Commerce Ave<br />Kelowna, BC</p>
+            <a href="tel:+12364202210" class="mono">236-420-2210</a>
+            <p class="mono">9 AM – 11 PM daily</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__legal">
+        <p class="footer__badge mono">19+</p>
+        <p>
+          You must be 19 years of age or older to view this site and to purchase cannabis in British Columbia.
+          Please consume responsibly. Keep cannabis out of reach of children and pets.
+          Greenway Cannabis Boutique is a licensed non-medical cannabis retailer in British Columbia.
+          Nothing on this site is medical advice; mood labels are for browsing only.
+        </p>
+        <p class="footer__copy mono">© 2026 Greenway Cannabis Boutique. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Card template used by app.js -->
+  <template id="card-tpl">
+    <li class="card">
+      <div class="card__top">
+        <span class="card__brand mono"></span>
+        <span class="card__type mono"></span>
+      </div>
+      <h3 class="card__name"></h3>
+      <p class="card__format mono"></p>
+      <dl class="card__data">
+        <div class="card__stat"><dt class="mono">THC</dt><dd class="card__thc mono"></dd></div>
+        <div class="card__stat"><dt class="mono">CBD</dt><dd class="card__cbd mono"></dd></div>
+      </dl>
+      <div class="card__foot">
+        <span class="card__price mono"></span>
+        <span class="card__avail mono"></span>
+      </div>
+      <p class="card__action mono"></p>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
