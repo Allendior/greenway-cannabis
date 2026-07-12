@@ -49,6 +49,10 @@ body {
   background: var(--sage);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: rgba(22, 53, 42, 0.15); /* subtle tap flash on iOS */
+  overflow-x: hidden;                                  /* guard against stray horizontal scroll */
+  min-height: 100vh;
+  min-height: 100dvh;                                  /* correct mobile viewport where supported */
 }
 
 img, svg { display: block; max-width: 100%; }
@@ -185,8 +189,13 @@ select, input { font-family: inherit; }
 .nav {
   position: sticky; top: 0; z-index: var(--z-nav);
   background: rgba(239,243,235,.86);
+  -webkit-backdrop-filter: blur(12px); /* Safari / older iOS */
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
+}
+/* Browsers without backdrop-filter get a solid (still legible) nav */
+@supports not ((-webkit-backdrop-filter: blur(2px)) or (backdrop-filter: blur(2px))) {
+  .nav { background: #EFF3EB; }
 }
 .nav__inner {
   max-width: var(--container); margin: 0 auto;
@@ -344,7 +353,12 @@ select, input { font-family: inherit; }
 .filters__label { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--spruce); }
 .filters__select {
   padding: .6rem .8rem; border-radius: var(--radius-sm);
-  border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-size: .95rem; min-height: 42px;
+  border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+  font-size: 16px; /* >=16px stops iOS Safari from auto-zooming on focus */
+  min-height: 42px;
+  -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314271F' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .8rem center; padding-right: 2.2rem;
 }
 .filters__select:hover { border-color: var(--spruce); }
 .filters__range { width: 100%; accent-color: var(--apricot-deep); min-height: 24px; }
@@ -555,4 +569,53 @@ select, input { font-family: inherit; }
   .btn { width: 100%; }
   .hero__actions .btn, .visit__actions .btn, .age-gate__actions .btn { width: 100%; }
   .nav__cta .btn { width: auto; }
+}
+
+/* =================================================================
+   DEVICE & LEGACY COMPATIBILITY
+   iPhone/iPad notches + safe areas, older Safari, low-spec displays.
+   ================================================================= */
+
+/* Respect the notch / rounded corners on iPhone & iPad (viewport-fit=cover) */
+@supports (padding: max(0px)) {
+  .announce   { padding-top: max(.55rem, env(safe-area-inset-top)); }
+  .nav__inner { padding-left: max(1.25rem, env(safe-area-inset-left));
+                padding-right: max(1.25rem, env(safe-area-inset-right)); }
+  .age-gate   { padding-left: max(1.25rem, env(safe-area-inset-left));
+                padding-right: max(1.25rem, env(safe-area-inset-right));
+                padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
+  .footer__legal { padding-bottom: max(3rem, env(safe-area-inset-bottom)); }
+}
+
+/* aspect-ratio fallback for older Safari/Chrome (map card) */
+@supports not (aspect-ratio: 4 / 3) {
+  .visit__map { position: relative; height: 0; padding-bottom: 75%; }
+  .visit__map-svg { position: absolute; inset: 0; }
+}
+
+/* Flexbox `gap` fallback for Safari < 14.1 / older Android browsers.
+   Only applies where flex-gap is unsupported, so modern browsers are untouched. */
+@supports not (gap: 1rem) {
+  .hero__actions .btn,
+  .visit__actions .btn,
+  .age-gate__actions .btn,
+  .moods__chips .chip,
+  .cats .chip { margin: 0 .5rem .5rem 0; }
+  .nav__links a { margin-right: 1.6rem; }
+  .grid > .card { margin-bottom: 1.25rem; }
+}
+
+/* iOS momentum scrolling for any inner scroll + no accidental text inflation */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Weaker GPUs: soften the most expensive effects on coarse pointers (touch) */
+@media (hover: none) {
+  .card:hover { transform: none; box-shadow: 0 6px 16px rgba(22,53,42,.08); }
+  .visit__map:hover { transform: none; }
+}
+
+/* Very small / very old low-DPI screens: keep the hero headline from overflowing */
+@media (max-width: 360px) {
+  .hero__title { font-size: 2.6rem; }
+  .brand__word { font-size: 1.25rem; }
 }

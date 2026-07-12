@@ -6,7 +6,17 @@
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* --- Compatibility shims for older browsers (older iOS Safari, legacy PCs) --- */
+  // NodeList.forEach (missing on some older engines)
+  if (typeof NodeList !== "undefined" && !NodeList.prototype.forEach) {
+    NodeList.prototype.forEach = Array.prototype.forEach;
+  }
+  // requestAnimationFrame fallback
+  var raf = window.requestAnimationFrame || function (cb) { return setTimeout(cb, 16); };
+  // matchMedia fallback (very old browsers)
+  var mm = window.matchMedia || function () { return { matches: false }; };
+
+  var reduceMotion = mm("(prefers-reduced-motion: reduce)").matches;
 
   /* Terpene notes per mood — navigational discovery aid only.
      No medical or therapeutic claims. */
@@ -103,8 +113,8 @@
     if (reduceMotion) {
       reveals.forEach(function (el) { el.classList.add("is-in"); });
     } else {
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
+      raf(function () {
+        raf(function () {
           reveals.forEach(function (el) { el.classList.add("is-in"); });
         });
       });
@@ -166,6 +176,13 @@
   }
 
   function loadProducts() {
+    // No fetch (very old browsers) → use embedded products immediately.
+    if (typeof window.fetch !== "function") {
+      PRODUCTS = FALLBACK_PRODUCTS;
+      return Promise.resolve
+        ? Promise.resolve()
+        : { then: function (cb) { cb(); return this; } };
+    }
     return fetch("products.json", { cache: "no-store" })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
